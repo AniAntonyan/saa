@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../css/index.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <style>
+        .lesson-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        .code-block {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        .highlight { color: #e6db74; }
+    </style>
+    <title>Տոկոսներ | Python Math</title>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrapper">
+            <h2>Python Math</h2>
+            <nav id="menu">
+                <div class="pages">
+                    <a href="../index.html">Գլխավոր</a>
+                    <a href="../lessons.html" style="color: #ffc107;">Դասեր</a>
+                    <a href="../problems.html">Խնդիրներ</a>
+                    <a href="../quiz.html">Վիկտորինա</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <div class="lesson-content">
+            <h1>Թեմա 3: Տոկոսներ և Մասեր</h1>
+            <p>Միջին դպրոցում մենք սովորում ենք, որ թվի տոկոսը գտնելու համար պետք է թիվը բազմապատկել տոկոսով և բաժանել 100-ի:</p>
+            
+            <h3>Մաթեմատիկական Բանաձև</h3>
+            <p><strong>Արդյունք = (Թիվ × Տոկոս) / 100</strong></p>
+
+            <h3>Ինչպե՞ս գրել դա Python-ով</h3>
+            <p>Python-ում բազմապատկումը նշանակվում է <code>*</code> նշանով, իսկ բաժանումը՝ <code>/</code> նշանով:</p>
+
+            <div class="code-block">
+<pre><code># Խնդիր: Գտնել 5000-ի 15%-ը
+tiv = 5000
+tokos = 15
+
+# Կիրառում ենք բանաձևը
+ardyunq = (tiv * tokos) / 100
+
+print(<span class="highlight">"5000-ի 15 տոկոսը կլինի:"</span>, ardyunq)
+</code></pre>
+            </div>
+
+            <h3>Գործնական կիրառություն. Զեղչեր խանութում</h3>
+            <p>Եթե ուզում ենք իմանալ ապրանքի վերջնական գինը 20% զեղչից հետո, մենք սկզբնական գնից հանում ենք զեղչի չափը.</p>
+            
+            <div class="code-block">
+<pre><code>gin = 12000 # դրամ
+zeghch = 20 # տոկոս
+
+zeghchi_chap = (gin * zeghch) / 100
+nor_gin = gin - zeghchi_chap
+
+print(<span class="highlight">"Վճարելու ենթակա գումարը զեղչից հետո:"</span>, nor_gin)
+</code></pre>
+            </div>
+            
+            <a href="../lessons.html" class="btn primary" style="margin-top:20px; display:inline-block;">← Վերադառնալ դասերին</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p> © 2026 Python Math Learning Platform</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* css/footer.css */
+.site-footer {
+  background-color: #2b3035;
+  color: #bbb;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 50px;
+  border-top: 3px solid #ffc107;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 14px;
+}

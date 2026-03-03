@@ -1,0 +1,105 @@
+/* css/animations.css */
+
+/* --- ՀԻՄՆԱԿԱՆ ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ (Transitions) --- */
+/* Ապահովում ենք, որ բոլոր ստանդարտ փոփոխությունները (գույն, ֆոն, ստվեր) լինեն սահուն */
+a, button, .btn, input, .lesson-card, .problem, .auth-card, .level-header {
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* --- KEYFRAMES - Անիմացիաների սցենարներ --- */
+
+/* 1. Fade In Up - Հայտնվում է ներքևից վերև */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* Սկսում է 30px ներքևից */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* Գալիս է իր նորմալ տեղը */
+    }
+}
+
+/* 2. Gentle Pulse - Թույլ բաբախյուն (կարևոր կոճակների համար) */
+@keyframes gentlePulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 193, 7, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+}
+
+/* 3. Pop In - Փոքրից մեծանալով հայտնվել */
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.8); }
+    80% { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+
+/* --- ԿԻՐԱՌՈՒՄ ԵՆՔ ԱՆԻՄԱՑԻԱՆԵՐԸ --- */
+
+/* 1. Էջի հիմնական բովանդակության մուտքը */
+/* Հենց էջը բացվի, հիմնական մասը սահուն կհայտնվի ներքևից */
+main .wrapper, 
+.auth-card, 
+#intro .content {
+    animation: fadeInUp 0.8s ease-out forwards; /* forwards-ը պահում է վերջնական վիճակը */
+}
+
+/* 2. Վերնագրերի շեշտադրում */
+h1, .section-title {
+    animation: fadeInUp 1s ease-out both;
+}
+
+
+/* 3. HOVER ԷՖԵԿՏՆԵՐ (Մկնիկը պահելիս) */
+
+/* Կոճակները մի փոքր բարձրանում են և ստվեր են գցում */
+.btn.primary:hover, button[type="submit"]:hover {
+    transform: translateY(-3px); /* Բարձրանում է վերև 3px */
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.3); /* Կապույտ ստվեր */
+}
+
+/* Մուտքագրման դաշտերը (Input) ակտիվանալիս */
+input:focus, textarea:focus {
+    transform: scale(1.02); /* Շատ թույլ մեծանում է */
+}
+
+/* Դասերի քարտեր (Lessons) - Սա փոխարինում է lessons.css-ի հին hover-ին ավելի սիրուն տարբերակով */
+.lesson-card:hover {
+    transform: translateY(-7px) scale(1.02); /* Բարձրանում և մի փոքր մեծանում է */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border-left-color: #ffc107;
+}
+
+/* Խնդիրների գլխամասեր (Accordion headers) */
+.level-header:hover {
+    padding-left: 25px; /* Մկնիկը պահելիս տեքստը մի փոքր գնում է աջ */
+    background-color: #495057 !important; /* Ապահովում ենք գույնի փոփոխությունը */
+}
+
+
+/* 4. "ԿԱՍԿԱԴԱՅԻՆ" ՄՈՒՏՔ (Staggered Entrance) */
+/* Սա շատ սիրուն էֆեկտ է, երբ էլեմենտները (օրինակ՝ դասերը) հայտնվում են ոչ թե միանգամից, այլ հերթով */
+
+/* Կիրառում ենք դասերի քարտերի, խնդիրների և թեստերի վրա */
+.lesson-card, .problem, .quiz-box {
+    opacity: 0; /* Սկզբում անտեսանելի են */
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Յուրաքանչյուր հաջորդ էլեմենտի համար տալիս ենք փոքրիկ ուշացում (delay) */
+/* Սա կաշխատի առաջին 6 էլեմենտի համար (կարող եք ավելացնել ըստ ցանկության) */
+.lesson-card:nth-child(1), .problem:nth-child(1), .quiz-box:nth-child(1) { animation-delay: 0.1s; }
+.lesson-card:nth-child(2), .problem:nth-child(2), .quiz-box:nth-child(2) { animation-delay: 0.2s; }
+.lesson-card:nth-child(3), .problem:nth-child(3), .quiz-box:nth-child(3) { animation-delay: 0.3s; }
+.lesson-card:nth-child(4), .problem:nth-child(4), .quiz-box:nth-child(4) { animation-delay: 0.4s; }
+.lesson-card:nth-child(5), .problem:nth-child(5), .quiz-box:nth-child(5) { animation-delay: 0.5s; }
+.lesson-card:nth-child(6), .problem:nth-child(6), .quiz-box:nth-child(6) { animation-delay: 0.6s; }
+
+
+/* 5. ՀԱՏՈՒԿ ԷՖԵԿՏ ԳԼԽԱՎՈՐ ԿՈՃԱԿԻ ՀԱՄԱՐ */
+/* Գլխավոր էջի "Սկսել Ուսումը" կոճակը կունենա դեղին բաբախյուն */
+.pulse-button {
+    animation: gentlePulse 2s infinite;
+}

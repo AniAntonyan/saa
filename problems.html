@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Խնդիրներ | Python Math</title>
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/problems.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <!-- <style>
+    /* Լուծումների ցուցադրման ոճերը */
+    .problem {
+      background: #fdfdfd;
+      border: 1px solid #e0e0e0;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .problem h3 { margin-top: 0; color: #0056b3; }
+    .problem p { margin-bottom: 15px; font-size: 15px; line-height: 1.5; }
+    .show-btn, .close-btn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+    .close-btn { background-color: #dc3545; }
+    .solution {
+      display: none;
+      background-color: #2d2d2d;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-family: 'Courier New', Courier, monospace;
+      white-space: pre-wrap;
+    }
+    .level-header {
+      background-color: #343a40;
+      color: white;
+      padding: 15px 20px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 25px;
+      transition: background 0.3s;
+    }
+    .level-header:hover { background-color: #495057; }
+    .level-items {
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-top: none;
+      border-radius: 0 0 5px 5px;
+    }
+  </style> -->
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrapper">
+      <h2>Python Math</h2>
+      <div class="hamburger">☰</div>
+
+      <nav id="menu">
+        <div class="pages">
+          <a href="index.html">Գլխավոր</a>
+          <a href="lessons.html">Դասեր</a>
+          <a href="problems.html" style="color: #ffc107;">Խնդիրներ</a>
+          <a href="math_problems.html">Մաթեմատիկա</a>
+          <a href="quiz.html">Վիկտորինա</a>
+          <a href="about.html">Մեր մասին</a>
+          <a href="contact.html">Կապ</a>
+        </div>
+
+        <div class="login_register">
+          <a href="register.html">Գրանցում</a>
+          <a href="login.html">Մուտք</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="intro" style="background: #f4f4f4; padding: 40px 0; text-align: center;">
+      <div class="wrapper">
+        <div class="content">
+          <h1>Ծրագրավորման Խնդիրներ</h1>
+          <p>Բացի թվաբանությունից, Python-ը հրաշալի է տրամաբանական և տեքստային խնդիրներ լուծելու համար։</p>
+          <p>Փորձիր ինքնուրույն գրել կոդը, ապա սեղմիր «Տեսնել կոդը» կոճակը՝ քո լուծումը մեր օրինակի հետ համեմատելու համար:</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrapper">
+      <div class="levels" id="problems-container"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p> © 2026 Python Math Learning Platform</p>
+  </footer>
+
+  <script>
+    // Ընդհանուր ծրագրավորման խնդիրների բազա
+    const codingProblemsData = [
+      {
+        name: "Բաժին 1: Տեքստեր և Փոփոխականներ (Strings)",
+        problems: [
+          { 
+            title: "Խնդիր 1.1 – Ողջույնի ծրագիր", 
+            requirement: "Ստեղծիր երկու փոփոխական՝ անուն և ազգանուն: Միացրու դրանք իրար և տպիր էկրանին ողջույնի խոսք՝ «Ողջույն, [Անուն] [Ազգանուն]» ձևաչափով։", 
+            solution: "anun = 'Արամ'\nazganun = 'Խաչատրյան'\n\nprint('Ողջույն, ' + anun + ' ' + azganun)" 
+          },
+          { 
+            title: "Խնդիր 1.2 – Տեքստի բազմապատկում", 
+            requirement: "Գրիր ծրագիր, որը կտպի «Python» բառը իրար կողք 5 անգամ՝ առանց 5 անգամ print գրելու:", 
+            solution: "bar = 'Python '\n\n# Տեքստը կարելի է բազմապատկել թվով\nprint(bar * 5)" 
+          }
+        ]
+      },
+      {
+        name: "Բաժին 2: Պայմաններ (if, elif, else)",
+        problems: [
+          { 
+            title: "Խնդիր 2.1 – Դրակա՞ն, թե՞ բացասական", 
+            requirement: "Տրված է tiv = -8: Ստուգիր, եթե թիվը մեծ է զրոյից, տպիր 'Դրական է', հակառակ դեպքում տպիր 'Բացասական է':", 
+            solution: "tiv = -8\n\nif tiv > 0:\n    print('Դրական է')\nelse:\n    print('Բացասական է')" 
+          },
+          { 
+            title: "Խնդիր 2.2 – Գաղտնաբառի ստուգում", 
+            requirement: "Օգտատերը մուտքագրում է գաղտնաբառ: Եթե այն հավասար է 'secret123'-ի, տպիր 'Մուտքն արտոնված է', հակառակ դեպքում՝ 'Սխալ գաղտնաբառ':", 
+            solution: "mutqagrvac = 'myPassword'\njisht_gaxtnabar = 'secret123'\n\nif mutqagrvac == jisht_gaxtnabar:\n    print('Մուտքն արտոնված է')\nelse:\n    print('Սխալ գաղտնաբառ')" 
+          }
+        ]
+      },
+      {
+        name: "Բաժին 3: Ցիկլեր (for, while)",
+        problems: [
+          { 
+            title: "Խնդիր 3.1 – Հաշվել մինչև 5-ը", 
+            requirement: "Օգտագործելով for ցիկլ և range() ֆունկցիան, տպիր 1-ից մինչև 5 թվերը էկրանին:", 
+            solution: "for i in range(1, 6):\n    print(i)" 
+          },
+          { 
+            title: "Խնդիր 3.2 – Զույգ թվերի արտածում", 
+            requirement: "Տպիր 2-ից մինչև 10 բոլոր զույգ թվերը for ցիկլի օգնությամբ (օգտագործիր range-ի քայլը):", 
+            solution: "# range(սկիզբ, ավարտ, քայլ)\nfor tiv in range(2, 11, 2):\n    print(tiv)" 
+          }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("problems-container");
+
+    codingProblemsData.forEach((level, index) => {
+      const levelDiv = document.createElement("div");
+      levelDiv.classList.add("level");
+
+      const levelHeader = document.createElement("div");
+      levelHeader.classList.add("level-header");
+      levelHeader.innerHTML = `<h2>${level.name}</h2>`;
+      levelDiv.appendChild(levelHeader);
+
+      const levelItemsDiv = document.createElement("div");
+      levelItemsDiv.classList.add("level-items");
+
+      level.problems.forEach(problem => {
+        const problemDiv = document.createElement("div");
+        problemDiv.classList.add("problem");
+
+        const title = document.createElement("h3");
+        title.textContent = problem.title;
+        problemDiv.appendChild(title);
+
+        const req = document.createElement("p");
+        req.textContent = problem.requirement;
+        problemDiv.appendChild(req);
+
+        const showBtn = document.createElement("button");
+        showBtn.textContent = "Տեսնել կոդը";
+        showBtn.classList.add("show-btn");
+        problemDiv.appendChild(showBtn);
+
+        const closeBtn = document.createElement("button");
+        closeBtn.textContent = "Թաքցնել";
+        closeBtn.classList.add("close-btn");
+        problemDiv.appendChild(closeBtn);
+
+        const pre = document.createElement("pre");
+        pre.classList.add("solution");
+        pre.textContent = problem.solution;
+        problemDiv.appendChild(pre);
+
+        showBtn.addEventListener("click", () => pre.style.display = "block");
+        closeBtn.addEventListener("click", () => pre.style.display = "none");
+
+        levelItemsDiv.appendChild(problemDiv);
+      });
+
+      levelDiv.appendChild(levelItemsDiv);
+      container.appendChild(levelDiv);
+
+      // Ակորդեոնի տրամաբանություն
+      levelHeader.addEventListener("click", () => {
+        const isOpen = levelItemsDiv.style.display === "flex";
+        document.querySelectorAll(".level-items").forEach(el => el.style.display = "none");
+        levelItemsDiv.style.display = isOpen ? "none" : "flex";
+      });
+    });
+  </script>
+</body>
+</html>

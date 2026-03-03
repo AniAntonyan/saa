@@ -1,0 +1,62 @@
+/* css/index.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Ընդհանուր կոճակների ոճը */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s;
+}
+
+.btn.primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn.primary:hover {
+  background-color: #0056b3;
+}
+
+/* Գլխավոր էջի (Home) դիզայնը */
+#home, #intro {
+  background: linear-gradient(135deg, #0089b3 0%, #007bff 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+#home h1, #intro h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #ffc107; /* Python-ի դեղին գույնը */
+}
+
+#home p, #intro p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}

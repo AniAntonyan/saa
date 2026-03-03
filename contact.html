@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Կապ | Python Math</title>
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrapper">
+      <h2>Python Math</h2>
+      <div class="hamburger">☰</div>
+
+      <nav id="menu">
+        <div class="pages">
+          <a href="index.html">Գլխավոր</a>
+          <a href="lessons.html">Դասեր</a>
+          <a href="problems.html">Խնդիրներ</a>
+          <a href="math_problems.html">Մաթեմատիկա</a>
+          <a href="quiz.html">Վիկտորինա</a>
+          <a href="about.html">Մեր մասին</a>
+          <a href="contact.html" style="color: #ffc107;">Կապ</a>
+        </div>
+        <div class="login_register">
+          <a href="register.html">Գրանցում</a>
+          <a href="login.html">Մուտք</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main class="wrapper">
+    <section class="contact-section" style="padding: 40px 0;">
+      
+      <div style="text-align: center; margin-bottom: 30px;">
+        <h1>Հետադարձ Կապ</h1>
+        <p>Ունե՞ք հարցեր մաթեմատիկական խնդիրների կամ Python կոդերի վերաբերյալ: Գրեք մեզ, և մենք սիրով կօգնենք:</p>
+      </div>
+
+      <div class="auth-boxes" style="display: flex; justify-content: center;">
+        <div class="auth-card" style="width: 100%; max-width: 500px;">
+          <form class="contact-form">
+            <input type="text" name="name" placeholder="Ձեր Անունը" required />
+            <input type="email" name="email" placeholder="Էլ․ հասցե" required />
+            <input type="text" name="subject" placeholder="Ինչի՞ մասին է հարցը (Օրինակ՝ Տոկոսների խնդիր)" required />
+            <textarea name="message" placeholder="Գրեք ձեր հաղորդագրությունը կամ հարցը այստեղ..." rows="5" required style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+            <button type="submit" class="btn primary" style="width: 100%;">Ուղարկել Նամակը</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+  </main> -->
+<main class="wrapper">
+    <section class="auth-section">
+        
+        <div class="auth-header">
+            <h1>Մուտք համակարգ</h1>
+            <p>Մուտքագրեք ձեր տվյալները՝ ուսումը շարունակելու համար։</p>
+        </div>
+
+        <div class="auth-boxes">
+            <div class="auth-card">
+                <form id="loginForm">
+                    <input type="email" name="email" placeholder="Էլ․ հասցե" required />
+                    <input type="password" name="password" placeholder="Գաղտնաբառ" required />
+                    <button type="submit" class="btn primary">Մուտք գործել</button>
+                </form>
+                
+                <div class="auth-links">
+                    Դեռ չունե՞ք հաշիվ: <a href="register.html">Գրանցվեք այստեղ</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+</main>
+  <footer class="site-footer">
+    <p> © 2026 Python Math Learning Platform</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.querySelector(".contact-form");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // Կանխում է էջի թարմացումը (իրական submit-ը)
+
+        // Վերցնում ենք դաշտերի արժեքները
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const subject = form.subject.value.trim();
+        const message = form.message.value.trim();
+
+        // Արձագանք օգտատիրոջը (ստուգելու համար, որ աշխատում է)
+        alert(
+          `Շնորհակալություն, ${name}!\n\nՁեր նամակը հաջողությամբ ուղարկվեց:\n\nԹեմա: ${subject}\nԷլ. հասցե: ${email}\n\nՄենք շուտով կպատասխանենք ձեզ:`
+        );
+
+        // Ուղարկելուց հետո մաքրում ենք ֆորմայի դաշտերը
+        form.reset();
+      });
+    });
+  </script>
+
+</body>
+
+</html>

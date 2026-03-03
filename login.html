@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մուտք | Python Math</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/contact.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrapper">
+            <h2>Python Math</h2>
+            <div class="hamburger">☰</div>
+
+            <nav id="menu">
+                <div class="pages">
+                    <a href="index.html">Գլխավոր</a>
+                    <a href="lessons.html">Դասեր</a>
+                    <a href="problems.html">Խնդիրներ</a>
+                    <a href="math_problems.html">Մաթեմատիկա</a>
+                    <a href="quiz.html">Վիկտորինա</a>
+                    <a href="about.html">Մեր մասին</a>
+                    <a href="contact.html">Կապ</a>
+                </div>
+
+                <div class="login_register">
+                    <a href="register.html">Գրանցում</a>
+                    <a href="login.html" style="color: #ffc107;">Մուտք</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <section class="contact-section" style="padding: 40px 0;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h1>Մուտք համակարգ</h1>
+                <p>Մուտքագրեք ձեր տվյալները՝ ուսումը շարունակելու համար։</p>
+            </div>
+
+            <div class="auth-boxes" style="display: flex; justify-content: center;">
+                <div class="auth-card" style="width: 100%; max-width: 400px;">
+                    <form id="loginForm">
+                        <input type="email" name="email" placeholder="Էլ․ հասցե" required />
+                        <input type="password" name="password" placeholder="Գաղտնաբառ" required />
+                        <button type="submit" class="btn primary" style="width: 100%; margin-top: 10px;">Մուտք գործել</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+                        Դեռ չունե՞ք հաշիվ: <a href="register.html" style="color: #007bff; text-decoration: none;">Գրանցվեք այստեղ</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p> © 2026 Python Math Learning Platform</p>
+    </footer>
+
+    <script>
+        // Մուտքի ֆորմայի աշխատանքի իմիտացիա
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault(); 
+            const email = this.email.value.trim();
+            alert(`Բարի վերադարձ!\nՄուտքը հաստատվեց ${email} հասցեով:`);
+            window.location.href = "index.html"; // Մուտք գործելուց հետո տեղափոխում է գլխավոր էջ
+        });
+    </script>
+
+</body>
+</html>

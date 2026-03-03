@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/problems.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <title>Մաթեմատիկա և Python | Python Learning</title>
+  <style>
+    /* Լրացուցիչ ոճեր՝ լուծումները գեղեցիկ ցուցադրելու համար */
+    .problem {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+    .problem h3 { margin-top: 0; color: #333; }
+    .problem p { margin-bottom: 10px; font-size: 14px; }
+    .show-btn, .close-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+    .close-btn { background-color: #dc3545; }
+    .solution {
+      display: none;
+      background-color: #272822;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-family: monospace;
+      white-space: pre-wrap;
+    }
+    .level-header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+    .level-items {
+      display: none;
+      flex-direction: column;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-top: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrapper">
+      <h2>Python Learning</h2>
+      <div class="hamburger">☰</div>
+
+      <nav id="menu">
+        <div class="pages">
+          <a href="index.html" target="_parent">Գլխավոր</a>
+          <a href="lessons.html" target="_parent">Դասեր</a>
+          <a href="problems.html" target="_parent">Խնդիրներ</a>
+          <a href="math_problems.html" target="_parent" style="color: #ffc107;">Մաթեմատիկա</a>
+          <a href="quiz.html" target="_parent">Վիկտորինա</a>
+          <a href="about.html" target="_parent">Ինչու ընտրել մեզ</a>
+          <a href="contact.html" target="_parent">Կապ</a>
+          <span id="userArea"></span>
+        </div>
+
+        <div class="login_register">
+            <a href="register.html" target="_parent">Գրանցում</a>
+            <a href="login.html" target="_parent">Մուտք</a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <div id="intro">
+    <div class="wrapper">
+      <div class="content">
+        <h1>Թվաբանությունը Python-ով</h1>
+        <p>Լուծիր միջին դպրոցի մաթեմատիկական խնդիրները ծրագրավորման միջոցով։</p>
+        <p>Այստեղ կտեսնես, թե ինչպես կարելի է տոկոսների, արագության և երկրաչափական պատկերների մակերեսների խնդիրները վերածել Python կոդի՝ ավտոմատացնելով հաշվարկները։</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrapper">
+    <div class="levels" id="levels-container"></div>
+  </div>
+
+  <footer class="site-footer">
+    <p> © 2026 Python Learning Platform</p>
+  </footer>
+
+  <script>
+    // Մաթեմատիկական խնդիրների բազա
+    const mathLevelsData = [
+      {
+        name: "Մակարդակ 1: Պարզ Հաշվարկներ",
+        problems: [
+          { 
+            title: "Խնդիր 1.1 – Ուղղանկյան մակերես և պարագիծ", 
+            requirement: "Հաշվել և տպել 5 սմ և 8 սմ կողմերով ուղղանկյան մակերեսն ու պարագիծը։", 
+            solution: "a = 5\nb = 8\n\nS = a * b\nP = 2 * (a + b)\n\nprint('Մակերեսը:', S)\nprint('Պարագիծը:', P)" 
+          },
+          { 
+            title: "Խնդիր 1.2 – Գնումներ խանութից", 
+            requirement: "Գնորդը գնել է 3 կգ խնձոր (1կգ = 450 դրամ) և 2 կգ տանձ (1կգ = 600 դրամ)։ Հաշվել ընդհանուր արժեքը։", 
+            solution: "xndzor_gin = 450\nxndzor_qg = 3\n\ntandz_gin = 600\ntandz_qg = 2\n\nyndhanur = (xndzor_gin * xndzor_qg) + (tandz_gin * tandz_qg)\nprint('Ընդհանուր վճարել է:', yndhanur, 'դրամ')" 
+          },
+          { 
+            title: "Խնդիր 1.3 – Մնացորդով բաժանում", 
+            requirement: "Դասարանում կա 27 աշակերտ: Նրանց բաժանում են 4 հոգանոց խմբերի: Քանի՞ լիարժեք խումբ կստացվի և քանի՞ աշակերտ կմնա առանց խմբի:", 
+            solution: "ashakertner = 27\nxumb = 4\n\nliarjex_xmber = ashakertner // xumb\nmnacord = ashakertner % xumb\n\nprint('Խմբերի քանակ:', liarjex_xmber)\nprint('Ավելացած աշակերտներ:', mnacord)" 
+          }
+        ]
+      },
+      {
+        name: "Մակարդակ 2: Տոկոսներ և Մասեր",
+        problems: [
+          { 
+            title: "Խնդիր 2.1 – Զեղչված գին", 
+            requirement: "Համակարգիչն արժե 250,000 դրամ: Խանութը հայտարարել է 15% զեղչ: Որքա՞ն է զեղչված գինը:", 
+            solution: "gin = 250000\nzeghch = 15\n\nzeghchvac_gin = gin - (gin * zeghch / 100)\nprint('Նոր գինը կլինի:', zeghchvac_gin, 'դրամ')" 
+          },
+          { 
+            title: "Խնդիր 2.2 – Բանկային ավանդ", 
+            requirement: "Արամը 500,000 դրամ դրեց բանկում տարեկան 9.5% տոկոսադրույքով: Որքա՞ն գումար կունենա Արամը 2 տարի անց (պարզ տոկոսով):", 
+            solution: "gumar = 500000\ntokos = 9.5\ntari = 2\n\navelacac_gumar = gumar * (tokos / 100) * tari\nverjnakan = gumar + avelacac_gumar\n\nprint('2 տարի անց կունենա:', verjnakan, 'դրամ')" 
+          },
+          { 
+            title: "Խնդիր 2.3 – Կարդացած գիրք", 
+            requirement: "Գիրքն ունի 240 էջ: Աննան կարդացել է գրքի 30%-ը: Քանի՞ էջ է մնացել կարդալու:", 
+            solution: "ejer = 240\nkardacac_tokos = 30\n\nkardacac_ejer = ejer * kardacac_tokos / 100\nmnacac_ejer = ejer - kardacac_ejer\n\nprint('Մնացել է կարդալու:', mnacac_ejer, 'էջ')" 
+          }
+        ]
+      },
+      {
+        name: "Մակարդակ 3: Արագություն, Ժամանակ, Ճանապարհ",
+        problems: [
+          { 
+            title: "Խնդիր 3.1 – Ճանապարհի հաշվարկ", 
+            requirement: "Մեքենան շարժվում է 75 կմ/ժ արագությամբ: Որքա՞ն ճանապարհ նա կանցնի 4.5 ժամում:", 
+            solution: "v = 75  # արագություն (կմ/ժ)\nt = 4.5 # ժամանակ (ժամ)\n\ns = v * t\nprint('Անցած ճանապարհը:', s, 'կմ')" 
+          },
+          { 
+            title: "Խնդիր 3.2 – Հանդիպակաց շարժում", 
+            requirement: "A և B քաղաքներից, որոնց հեռավորությունը 450 կմ է, իրար ընդառաջ դուրս եկան 2 մեքենա՝ 60 և 90 կմ/ժ արագություններով: Քանի՞ ժամից նրանք կհանդիպեն:", 
+            solution: "s = 450\nv1 = 60\nv2 = 90\n\nv_yndhanur = v1 + v2\nt = s / v_yndhanur\n\nprint('Մեքենաները կհանդիպեն', t, 'ժամից')" 
+          }
+        ]
+      }
+    ];
+
+    // HTML-ի գեներացման տրամաբանություն
+    const container = document.getElementById("levels-container");
+
+    mathLevelsData.forEach((level, index) => {
+      const levelDiv = document.createElement("div");
+      levelDiv.classList.add("level");
+
+      const levelHeader = document.createElement("div");
+      levelHeader.classList.add("level-header");
+      levelHeader.innerHTML = `<h2>${level.name}</h2>`;
+      levelDiv.appendChild(levelHeader);
+
+      const levelItemsDiv = document.createElement("div");
+      levelItemsDiv.classList.add("level-items");
+
+      level.problems.forEach(problem => {
+        const problemDiv = document.createElement("div");
+        problemDiv.classList.add("problem");
+
+        const title = document.createElement("h3");
+        title.textContent = problem.title;
+        problemDiv.appendChild(title);
+
+        const req = document.createElement("p");
+        req.textContent = problem.requirement;
+        problemDiv.appendChild(req);
+
+        const showBtn = document.createElement("button");
+        showBtn.textContent = "Տեսնել կոդը";
+        showBtn.classList.add("show-btn");
+        problemDiv.appendChild(showBtn);
+
+        const closeBtn = document.createElement("button");
+        closeBtn.textContent = "Թաքցնել";
+        closeBtn.classList.add("close-btn");
+        problemDiv.appendChild(closeBtn);
+
+        const pre = document.createElement("pre");
+        pre.classList.add("solution");
+        pre.textContent = problem.solution;
+        problemDiv.appendChild(pre);
+
+        showBtn.addEventListener("click", () => pre.style.display = "block");
+        closeBtn.addEventListener("click", () => pre.style.display = "none");
+
+        levelItemsDiv.appendChild(problemDiv);
+      });
+
+      levelDiv.appendChild(levelItemsDiv);
+      container.appendChild(levelDiv);
+
+      // Ակորդեոնի տրամաբանություն
+      levelHeader.addEventListener("click", () => {
+        const isOpen = levelItemsDiv.style.display === "flex";
+        document.querySelectorAll(".level-items").forEach(el => el.style.display = "none");
+        levelItemsDiv.style.display = isOpen ? "none" : "flex";
+      });
+    });
+  </script>
+</body>
+</html>

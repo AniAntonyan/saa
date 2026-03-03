@@ -1,0 +1,78 @@
+/* css/header.css */
+.site-header {
+  background-color: #2b3035; /* Մուգ մոխրագույն ֆոն */
+  color: white;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.site-header .wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header h2 {
+  color: #ffc107; /* Դեղին լոգո տեքստ */
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+#menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+#menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+#menu a:hover {
+  color: #ffc107;
+}
+
+.pages {
+  display: flex;
+  gap: 20px;
+}
+
+.login_register {
+  display: flex;
+  gap: 15px;
+  border-left: 1px solid #555;
+  padding-left: 20px;
+}
+
+/* Բջջային տարբերակի համար (Hamburger) */
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .hamburger { display: block; }
+  #menu {
+    display: none; /* Թաքցնում է մենյուն փոքր էկրանների վրա */
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #2b3035;
+    padding: 20px;
+  }
+  .pages, .login_register {
+    flex-direction: column;
+    width: 100%;
+    border-left: none;
+    padding-left: 0;
+  }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Գրանցում | Python Math</title>
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/contact.css"> </head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrapper">
+            <h2>Python Math</h2>
+            <div class="hamburger">☰</div>
+
+            <nav id="menu">
+                <div class="pages">
+                    <a href="index.html">Գլխավոր</a>
+                    <a href="lessons.html">Դասեր</a>
+                    <a href="problems.html">Խնդիրներ</a>
+                    <a href="math_problems.html">Մաթեմատիկա</a>
+                    <a href="quiz.html">Վիկտորինա</a>
+                    <a href="about.html">Մեր մասին</a>
+                    <a href="contact.html">Կապ</a>
+                </div>
+
+                <div class="login_register">
+                    <a href="register.html" style="color: #ffc107;">Գրանցում</a>
+                    <a href="login.html">Մուտք</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <section class="contact-section" style="padding: 40px 0;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h1>Ստեղծել նոր հաշիվ</h1>
+                <p>Միացիր մեզ և սկսիր լուծել մաթեմատիկան Python-ի օգնությամբ։</p>
+            </div>
+            
+            <div class="auth-boxes" style="display: flex; justify-content: center;">
+                <div class="auth-card" style="width: 100%; max-width: 400px;">
+                    <form id="registerForm">
+                        <input type="text" name="username" placeholder="Անուն Ազգանուն" required />
+                        <input type="email" name="email" placeholder="Էլ․ հասցե" required />
+                        <input type="password" name="password" placeholder="Գաղտնաբառ" required minlength="6" />
+                        <button type="submit" class="btn primary" style="width: 100%; margin-top: 10px;">Գրանցվել</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 15px; font-size: 14px;">
+                        Արդեն ունե՞ք հաշիվ: <a href="login.html" style="color: #007bff; text-decoration: none;">Մուտք գործեք</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p> © 2026 Python Math Learning Platform</p>
+    </footer>
+
+    <script>
+        // Գրանցման ֆորմայի աշխատանքի իմիտացիա
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+            e.preventDefault(); 
+            const name = this.username.value.trim();
+            alert(`Շնորհավորում ենք, ${name}!\nԴուք հաջողությամբ գրանցվեցիք համակարգում:`);
+            window.location.href = "login.html"; // Գրանցվելուց հետո տեղափոխում է մուտքի էջ
+        });
+    </script>
+
+</body>
+</html>

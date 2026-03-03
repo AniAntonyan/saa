@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <title>Վիկտորինա | Python Math</title>
+</head>
+
+<body>
+
+    <header class="site-header">
+         <div class="wrapper">
+            <h2>Python Math</h2>
+            <nav id="menu">
+                <div class="pages">
+                    <a href="index.html">Գլխավոր</a>
+                    <a href="lessons.html">Դասեր</a>
+                    <a href="problems.html">Խնդիրներ</a>
+                    <a href="quiz.html" style="color: #ffc107;">Վիկտորինա</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <h1>Ստուգիր Գիտելիքներդ</h1>
+        <div id="quiz-container">
+            <div class="quiz-box">
+                <h3>Հարց 1. Ի՞նչ կտպի հետևյալ կոդը. <br><code>print(25 % 4)</code></h3>
+                <label><input type="radio" name="q1" value="1"> 1 (որովհետև 25-ը 4-ի բաժանելիս մնացորդը 1 է)</label><br>
+                <label><input type="radio" name="q1" value="6"> 6</label><br>
+                <label><input type="radio" name="q1" value="0"> 0</label><br>
+            </div>
+
+            <div class="quiz-box">
+                <h3>Հարց 2. Ինչպե՞ս հաշվել 200-ի 15 տոկոսը Python-ով.</h3>
+                <label><input type="radio" name="q2" value="wrong"> 200 % 15</label><br>
+                <label><input type="radio" name="q2" value="wrong"> 200 / 15 * 100</label><br>
+                <label><input type="radio" name="q2" value="correct"> 200 * 15 / 100</label><br>
+            </div>
+
+            <button class="btn primary" onclick="checkQuiz()">Ստուգել Պատասխանները</button>
+            <p id="result" style="font-weight: bold; margin-top: 15px;"></p>
+        </div>
+    </main>
+
+    <script>
+        function checkQuiz() {
+            let score = 0;
+            if(document.querySelector('input[name="q1"]:checked')?.value === "1") score++;
+            if(document.querySelector('input[name="q2"]:checked')?.value === "correct") score++;
+            document.getElementById("result").innerText = `Դուք հավաքեցիք ${score} միավոր 2-ից:`;
+        }
+    </script>
+</body>
+</html>

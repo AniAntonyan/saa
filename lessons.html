@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hy">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/lessons.css">
+    <title>Դասեր | Python Math</title>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="wrapper">
+            <h2>Python Math</h2>
+            <nav id="menu">
+                <div class="pages">
+                    <a href="index.html" target="_parent">Գլխավոր</a>
+                    <a href="lessons.html" target="_parent" style="color: #ffc107;">Դասեր</a>
+                    <a href="problems.html" target="_parent">Խնդիրներ</a>
+                    <a href="quiz.html" target="_parent">Վիկտորինա</a>
+                    <a href="about.html" target="_parent">Մեր մասին</a>
+                    <a href="contact.html" target="_parent">Կապ</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrapper">
+        <h1 style="margin: 20px 0; color: #333;">Ուսումնական Պլան</h1>
+        <p>Ընտրիր դասը և տես, թե ինչպես են մաթեմատիկան և կոդավորումը միանում իրար:</p>
+        
+        <div class="lessons-grid" id="lessons-container">
+            </div>
+    </main>
+
+    <footer class="site-footer">
+        <p> © 2026 Python Math Learning Platform</p>
+    </footer>
+
+    <script>
+        const lessons = [
+            { title: "Թեմա 1: Թվեր և գործողություններ (+, -, *, /)", page: "lessons/math1.html" },
+            { title: "Թեմա 2: Մնացորդով բաժանում (// և %)", page: "lessons/math2.html" },
+            { title: "Թեմա 3: Մասեր և Տոկոսներ", page: "lessons/math3.html" },
+            { title: "Թեմա 4: Պայմանական օպերատորներ (Եթե...Ապա)", page: "lessons/math4.html" },
+            { title: "Թեմա 5: Մակերես և Պարագիծ", page: "lessons/math5.html" },
+            { title: "Թեմա 6: Շարժման խնդիրներ (V, S, T)", page: "lessons/math6.html" },
+            { title: "Թեմա 7: Համեմատականություն և Ցիկլեր", page: "lessons/math7.html" }
+        ];
+
+        const container = document.getElementById("lessons-container");
+        lessons.forEach((lesson, index) => {
+            const a = document.createElement("a");
+            a.href = lesson.page;
+            a.classList.add("lesson-card");
+            a.innerHTML = `<h3>${lesson.title}</h3><p>Դաս ${index + 1}</p>`;
+            container.appendChild(a);
+        });
+    </script>
+
+</body>
+</html>
